@@ -1,0 +1,40 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ssed-backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: backend
+          image: localhost:5000/ssed-backend:1.0.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 3000
+
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://taskflow_user:change_this_db_password@postgres:5432/taskflow"
+
+            - name: REDIS_URL
+              value: "redis://redis:6379"
+
+            - name: JWT_SECRET
+              value: "replace_with_a_long_random_secret"
+
+            - name: PORT
+              value: "3000"
